@@ -1,6 +1,6 @@
 // PlatinumSnap service worker — strictly scoped to /platinum-snap/
 const CACHE_PREFIX = 'platinum-snap-cache-';
-const CACHE = 'platinum-snap-cache-v1';
+const CACHE = 'platinum-snap-cache-v2';
 const SCOPE = '/platinum-snap/';
 const PRECACHE = [SCOPE, SCOPE + "index.html", SCOPE + "styles.css", SCOPE + "config.js", SCOPE + "app.js", SCOPE + "manifest.webmanifest", SCOPE + "icons/icon-192.png", SCOPE + "icons/icon-512.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting())); });

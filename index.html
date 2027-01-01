@@ -19,7 +19,7 @@
   <header class="topbar">
     <div class="brand">
       <img src="icons/icon-192.png" alt="PlatinumSnap icon" />
-      <div><div class="brand-title">PlatinumSnap</div><div class="brand-sub">Priced in grams of platinum</div></div>
+      <div><div class="brand-title">PlatinumSnap</div><div class="brand-sub">Priced in troy ounces of platinum</div></div>
     </div>
     <div class="header-actions">
       <select id="fiat-select" class="fiat-select" aria-label="Fiat currency"><option value="AUD">AUD</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option></select>
@@ -34,13 +34,13 @@
         <p class="tagline">Scarcity, quantified.</p>
         <div id="dropzone" class="dropzone">
           <div id="preview-wrap" class="preview-wrap hidden"><img id="preview-img" class="preview-img" alt="Selected object" /></div>
-          <p style="font-size:0.86rem;color:var(--muted);">Snap or upload any everyday object to see its live value in <strong>grams of platinum</strong>.</p>
+          <p style="font-size:0.86rem;color:var(--muted);">Snap or upload any everyday object to see its live value in <strong>troy ounces of platinum</strong>.</p>
           <div class="btn-row"><button id="btn-camera" class="btn primary" type="button">📷 Take Photo</button><button id="btn-upload" class="btn" type="button">🖼️ Upload</button></div>
           <input id="input-camera" type="file" accept="image/*" capture="environment" class="hidden" />
           <input id="input-upload" type="file" accept="image/*" class="hidden" />
         </div>
       </div>
-      <div id="loading-card" class="card hidden"><div class="spinner-box"><div class="spinner"></div><div>Identifying object &amp; estimating value in grams of platinum…</div></div></div>
+      <div id="loading-card" class="card hidden"><div class="spinner-box"><div class="spinner"></div><div>Identifying object &amp; estimating value in troy ounces of platinum…</div></div></div>
       <div id="error-card" class="card error-card hidden"><div class="error-title">Valuation failed</div><div id="error-msg" class="error-msg"></div><button id="btn-retry" class="btn primary" type="button">Try Again</button></div>
       <div id="result-card" class="card hidden">
         <div id="res-hero" class="hero-value"></div>
@@ -55,7 +55,7 @@
     </section>
     <section id="view-vault" class="hidden">
       <div class="card vault-summary">
-        <div><div style="font-size:0.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;">Vault Total</div><div id="vault-total-unit" class="hero-value" style="font-size:1.55rem;margin-top:2px;">0 g Pt</div><div id="vault-total-fiat" class="fiat-value" style="margin-bottom:0;">A$0.00 AUD</div></div>
+        <div><div style="font-size:0.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;">Vault Total</div><div id="vault-total-unit" class="hero-value" style="font-size:1.55rem;margin-top:2px;">0 oz Pt</div><div id="vault-total-fiat" class="fiat-value" style="margin-bottom:0;">A$0.00 AUD</div></div>
         <button id="btn-export-vault" class="pill-btn" type="button">Export JSON</button>
       </div>
       <div id="vault-list" class="vault-list" style="margin-top:12px;"></div>

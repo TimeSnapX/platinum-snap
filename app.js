@@ -1,9 +1,9 @@
 import { APP } from './config.js';
 
 const API_BASE = 'https://timesnap-api.timesnapx.workers.dev';
-const GRAMS_PER_TROY_OZ = 31.1034768;
+const GRAMS_PER_TROY_OZ = 31.1035; // Used only to migrate legacy saved gram values to troy ounces.
 const LS_VAULT = APP.repo + '.vault.v1';
-const LS_RATE = APP.repo + '.rate.v1';
+const LS_RATE = APP.repo + (APP.kind === 'metal' ? '.rate.troy-oz.v2' : '.rate.v1');
 const LS_FIAT = APP.repo + '.fiat.v1';
 const LS_FX = APP.repo + '.fx.v1';
 
@@ -30,6 +30,17 @@ function loadVault() {
   try {
     const raw = JSON.parse(localStorage.getItem(LS_VAULT) || '[]');
     state.vault = Array.isArray(raw) ? raw : [];
+    if (APP.kind === 'metal') {
+      let migrated = false;
+      for (const item of state.vault) {
+        if (item && typeof item.unitLabel === 'string' && item.unitLabel.startsWith('g ')) {
+          item.unitAmount = Number(item.unitAmount) / GRAMS_PER_TROY_OZ;
+          item.unitLabel = APP.unitLabel;
+          migrated = true;
+        }
+      }
+      if (migrated) saveVault();
+    }
   } catch { state.vault = []; }
 }
 function saveVault() {
@@ -84,8 +95,8 @@ async function fetchLiveRate() {
       if (r.ok) {
         const d = await r.json();
         if (d && typeof d.price === 'number' && d.price > 0) {
-          const usdPerGram = d.price / GRAMS_PER_TROY_OZ;
-          const out = { usdPerUnit: usdPerGram, usdPerAsset: d.price, status: 'live', source: 'Gold-API', updatedAt: Date.now() };
+          const usdPerOz = d.price; // Gold-API quotes USD per troy ounce.
+          const out = { usdPerUnit: usdPerOz, usdPerAsset: d.price, status: 'live', source: 'Gold-API', updatedAt: Date.now() };
           writeCachedRate(out);
           return out;
         }
@@ -97,8 +108,8 @@ async function fetchLiveRate() {
         const d = await r.json();
         const q = (d.quotes || []).find((x) => x.symbol === APP.yahooSymbol);
         if (q && typeof q.price === 'number' && q.price > 0) {
-          const usdPerGram = q.price / GRAMS_PER_TROY_OZ;
-          const out = { usdPerUnit: usdPerGram, usdPerAsset: q.price, status: 'live', source: 'Yahoo Finance', updatedAt: Date.now() };
+          const usdPerOz = q.price; // Yahoo Finance quotes USD per troy ounce.
+          const out = { usdPerUnit: usdPerOz, usdPerAsset: q.price, status: 'live', source: 'Yahoo Finance', updatedAt: Date.now() };
           writeCachedRate(out);
           return out;
         }
@@ -106,8 +117,8 @@ async function fetchLiveRate() {
     } catch {}
     const cached = readCachedRate();
     if (cached) return { ...cached, status: 'cached' };
-    const fallbackPerGram = APP.fallbackUsdPerOz / GRAMS_PER_TROY_OZ;
-    return { usdPerUnit: fallbackPerGram, usdPerAsset: APP.fallbackUsdPerOz, status: 'fallback', source: 'Reference fallback', updatedAt: Date.now() };
+    const fallbackPerOz = APP.fallbackUsdPerOz;
+    return { usdPerUnit: fallbackPerOz, usdPerAsset: APP.fallbackUsdPerOz, status: 'fallback', source: 'Reference fallback', updatedAt: Date.now() };
   } else {
     const mult = APP.multiplierFromAsset || 1;
     try {
@@ -307,7 +318,7 @@ function renderRateBar() {
   }
   dot.className = 'dot ' + state.rate.status;
   const priceDisplay = APP.kind === 'metal'
-    ? formatFiat(state.rate.usdPerUnit, 'USD') + ' / ' + APP.rateUnitLabel
+    ? '1 ' + APP.rateUnitLabel + ' = ' + formatFiat(state.rate.usdPerUnit, 'USD')
     : '1 ' + APP.rateUnitLabel + ' = ' + formatFiat(state.rate.usdPerAsset, 'USD');
   const label = state.rate.status === 'live' ? 'Live · ' + state.rate.source
     : state.rate.status === 'cached' ? 'Cached · ' + state.rate.source
