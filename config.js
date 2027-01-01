@@ -1,0 +1,30 @@
+export const APP = {
+  "repo": "platinum-snap",
+  "name": "PlatinumSnap",
+  "shortName": "PlatinumSnap",
+  "unitLabel": "g Pt",
+  "unitLong": "grams of platinum",
+  "assetName": "Platinum",
+  "symbol": "XPT",
+  "kind": "metal",
+  "metalCode": "XPT",
+  "yahooSymbol": "PL=F",
+  "gramsPerTroyOz": 31.1034768,
+  "decimals": 3,
+  "fallbackUsdPerOz": 1454.53,
+  "rateUnitLabel": "g Pt",
+  "tagline": "Scarcity, quantified.",
+  "xHandle": "PlatinumSnapX",
+  "prototypeUrl": null,
+  "theme": {
+    "bg": "#080C12",
+    "surface": "#111824",
+    "accent": "#E5E7EB",
+    "accent2": "#67E8F9",
+    "textOnAccent": "#080C12",
+    "border": "rgba(165, 243, 252, 0.26)",
+    "glow": "rgba(103, 232, 249, 0.18)"
+  },
+  "iconStyle": "platinum",
+  "visualLook": "Deep titanium-slate dark UI with icy platinum metallic silver and pale cyan highlights (#E5E7EB to #67E8F9); sleek platinum camera aperture icon with Pt mark."
+};

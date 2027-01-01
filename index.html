@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PlatinumSnap — Scarcity, quantified.</title>
+  <meta name="description" content="Scarcity, quantified." />
+  <meta name="theme-color" content="#080C12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PlatinumSnap" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>:root { --bg:#080C12; --surface:#111824; --accent:#E5E7EB; --accent-2:#67E8F9; --text-on-accent:#080C12; --border:rgba(165, 243, 252, 0.26); --glow:rgba(103, 232, 249, 0.18); }</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-192.png" alt="PlatinumSnap icon" />
+      <div><div class="brand-title">PlatinumSnap</div><div class="brand-sub">Priced in grams of platinum</div></div>
+    </div>
+    <div class="header-actions">
+      <select id="fiat-select" class="fiat-select" aria-label="Fiat currency"><option value="AUD">AUD</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option></select>
+      <button id="btn-install" class="pill-btn accent hidden" type="button">Install</button>
+    </div>
+  </header>
+  <div class="rate-bar"><div class="rate-left"><span id="rate-dot" class="dot"></span><span id="rate-text">Loading live rate…</span></div><button id="rate-refresh" class="rate-refresh" type="button">Refresh</button></div>
+  <nav class="tabs" aria-label="App sections"><button id="tab-snap" class="tab-btn active" type="button">Snap</button><button id="tab-vault" class="tab-btn" type="button">Vault (0)</button></nav>
+  <main>
+    <section id="view-snap">
+      <div class="card">
+        <p class="tagline">Scarcity, quantified.</p>
+        <div id="dropzone" class="dropzone">
+          <div id="preview-wrap" class="preview-wrap hidden"><img id="preview-img" class="preview-img" alt="Selected object" /></div>
+          <p style="font-size:0.86rem;color:var(--muted);">Snap or upload any everyday object to see its live value in <strong>grams of platinum</strong>.</p>
+          <div class="btn-row"><button id="btn-camera" class="btn primary" type="button">📷 Take Photo</button><button id="btn-upload" class="btn" type="button">🖼️ Upload</button></div>
+          <input id="input-camera" type="file" accept="image/*" capture="environment" class="hidden" />
+          <input id="input-upload" type="file" accept="image/*" class="hidden" />
+        </div>
+      </div>
+      <div id="loading-card" class="card hidden"><div class="spinner-box"><div class="spinner"></div><div>Identifying object &amp; estimating value in grams of platinum…</div></div></div>
+      <div id="error-card" class="card error-card hidden"><div class="error-title">Valuation failed</div><div id="error-msg" class="error-msg"></div><button id="btn-retry" class="btn primary" type="button">Try Again</button></div>
+      <div id="result-card" class="card hidden">
+        <div id="res-hero" class="hero-value"></div>
+        <div id="res-fiat" class="fiat-value"></div>
+        <div id="res-name" class="item-title"></div>
+        <p id="res-desc" class="item-desc"></p>
+        <div id="res-reasoning" class="reasoning hidden"></div>
+        <div id="res-tags" class="tags"></div>
+        <div id="res-sources" class="sources hidden"></div>
+        <div class="btn-row"><button id="btn-save-vault" class="btn primary" type="button">Save to Vault</button><button id="btn-new-snap" class="btn" type="button">New Snap</button></div>
+      </div>
+    </section>
+    <section id="view-vault" class="hidden">
+      <div class="card vault-summary">
+        <div><div style="font-size:0.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;">Vault Total</div><div id="vault-total-unit" class="hero-value" style="font-size:1.55rem;margin-top:2px;">0 g Pt</div><div id="vault-total-fiat" class="fiat-value" style="margin-bottom:0;">A$0.00 AUD</div></div>
+        <button id="btn-export-vault" class="pill-btn" type="button">Export JSON</button>
+      </div>
+      <div id="vault-list" class="vault-list" style="margin-top:12px;"></div>
+    </section>
+  </main>
+  <footer class="app-footer">
+    <div>A TimeSnap app · TimeSnapX · 2027</div>
+    <div class="footer-links"><a href="https://timesnapx.github.io/timesnap-app/" target="_blank" rel="noopener">TimeSnap Hub</a><span>·</span><a href="https://x.com/PlatinumSnapX" target="_blank" rel="noopener">@PlatinumSnapX</a></div>
+  </footer>
+  <div id="install-modal" class="modal-backdrop hidden"><div class="modal-sheet"><h3 style="margin-bottom:8px;">Install PlatinumSnap</h3><p style="font-size:0.86rem;color:var(--muted);margin-bottom:14px;">On iPhone Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong>.<br/>On Android Chrome, tap the menu (⋮) → <strong>Install app</strong>.</p><button id="close-install" class="btn primary" type="button">Got it</button></div></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
